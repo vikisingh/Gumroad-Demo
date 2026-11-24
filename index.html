@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gumroad – Go from 0 to $1</title>
+  <meta name="description" content="Everyone can earn their first dollar online. Start with what you know, see what sticks, and get paid." />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style type="text/tailwindcss">
+
+    @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --pink: #FF90E8;
+  --global-color: #F4F4F0;
+  --card-color: var(--global-color);
+  --global-text-color: #000;
+  --button-text-color: #fff;
+  --accent: #000;
+  --hover-color: var(--pink);
+  --login-color: #fff;
+}
+
+[data-theme="dark"] {
+  --global-color: #000;
+  --card-color: #242423;
+  --global-text-color: #fff;
+  --button-text-color: #000;
+  --accent: var(--pink);
+  --hover-color: #fff;
+  --login-color: var(--pink);
+}
+
+html, body, main {
+  width: 100%;
+}
+html, body {
+  min-height: 100%;
+}
+.global-text-color {
+  color: var(--global-text-color);
+}
+.dark-grayfaint {
+  background-color: rgb(41, 41, 41);
+}
+.login-button {
+  background-color: var(--button-text-color);
+  color: var(--global-text-color);
+}
+.login-button:hover {
+  background-color: var(--hover-color);
+  color:#000;
+}
+.selling-button {
+  background-color: var(--accent);
+  color: var(--button-text-color);
+}
+.selling-button:hover {
+  background-color: var(--hover-color);
+  color: #000;
+}
+.cards {
+  border-radius: 1.5rem;
+  background-color: var(--card-color);
+  color: var(--global-text-color);
+  border: 1px solid rgb(189, 189, 189);
+}
+.animated-button {
+  color: var(--button-text-color);
+  background-color: var(--accent);
+}
+.pill {
+  border-radius: 2rem;
+  background-color: white;
+  border: 1px solid rgb(189, 189, 189);
+}
+.bgColor-pink {
+  background-color: var(--pink);
+}
+.bg-main-color {
+  background-color: var(--global-color);
+}
+.bg-dynamic-color {
+  background-color: var(--card-color);
+}
+.scroll-img {
+  height: 3.7rem;
+}
+.scroll {
+  animation: scroll 60s linear infinite;
+  width: max-content;
+}
+.pill-shadow {
+  box-shadow: 4px 4px 0 0 var(--card-color);
+}
+
+/* Hamburger Button Handling */
+#buttonRot, #buttonRotNeg {
+  transition: transform 0.2s ease-in-out;
+}
+.hamButtonRotate {
+  transform: rotate(45deg);
+}
+.hamButtonRotateNeg {
+  transform: rotate(-45deg) translateY(-8px) translateX(7px);
+}
+.dropdown-visible {
+  top: 80px;
+}
+
+@keyframes scroll {
+  0%   { transform: translateX(0%); }
+  50%  { transform: translateX(-46.5%); }
+  100% { transform: translateX(0%); }
+}
+.scroll:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll {
+    animation: none;
+  }
+}
+.text-weight {
+  font-weight: 480;
+}
+  </style>
+</head>
+
+<body class="bg-main-color">
+  <main class="relative">
+     <!-------------------------- navbar ------------------------------>
+        <header class="bg-white dark:bg-black h-20 sticky top-0 z-100 border-b border-black dark:border-gray-400">
+            <nav
+                class="flex items-center justify-between gap-4 h-full w-full text-white text-lg font-medium pl-4 pr-4 lg:pr-0">
+                <div>
+                    <a href="index.html">
+                        <img class="w-64 lg:pl-8 dark:invert" src="Images\logo.svg" alt="Gumroad">
+                    </a>
+                </div>
+                <div class="hidden lg:flex flex-row items-center ml-auto gap-1 h-full px-6">
+                    <a href="discovery.html"
+                        class="text-black dark:text-white border border-transparent hover:border-black/35 dark:hover:border-white/35 transition delay-50 ease-in-out rounded-full px-3 py-2">Discover</a>
+                    <a href="blog.html"
+                        class="text-black dark:text-white border border-transparent hover:border-black/35 dark:hover:border-white/35 transition delay-50 ease-in-out rounded-full px-3 py-2">Blog</a>
+                    <a href="pricing.html"
+                        class="text-black dark:text-white border border-transparent hover:border-black/35 dark:hover:border-white/35 transition delay-50 ease-in-out rounded-full px-3 py-2">Pricing</a>
+                    <a href="features.html"
+                        class="text-black dark:text-white border border-transparent hover:border-black/35 dark:hover:border-white/35 transition delay-50 ease-in-out rounded-full px-3 py-2">Features</a>
+                    <a href="index.html" aria-current="page"
+                        class="text-white bg-black border dark:hover:border-white/35 dark:bg-white dark:text-black transition delay-50 ease-in-out rounded-full px-3 py-2">About</a>
+                    <a href="gumclaw.html"
+                        class="text-black dark:text-white border border-transparent hover:border-black/35 dark:hover:border-white/35 transition delay-50 ease-in-out rounded-full px-3 py-2">Gumclaw</a>
+                </div>
+                <div class="hidden lg:flex h-full items-center">
+                    <a href="#" class="login-button flex items-center h-full px-4 border-l border-black/50 dark:border-white/50 transition-colors">Log
+                        in</a>
+                    <a href="#" class="h-full px-4 flex items-center selling-button transition-colors">Start
+                        Selling</a>
+
+                </div>
+                <!----------Ham Button--------->
+                <div class="flex ml-auto lg:hidden" id="hamButton">
+                    <button type="button" id="hamToggle" class="relative w-9 h-9" aria-label="Toggle menu" aria-expanded="false" aria-controls="dropMenu">
+                        <div class="absolute right-0 w-9 h-0.5 mb-2.5 rounded bg-black dark:bg-white origin-center" id="buttonRot">
+                        </div>
+                        <div class="absolute right-0 w-9 h-0.5 mt-2.5 rounded bg-black dark:bg-white origin-center" id="buttonRotNeg">
+                        </div>
+                    </button>
+                </div>
+                <div class="lg:hidden -top-200 flex flex-col absolute w-full items-center text-white left-0 bg-black"
+                    id="dropMenu" inert>
+                    <a href="discovery.html" class="py-5 border-y border-white/35 w-full text-center">Discover</a>
+                    <a href="blog.html" class="py-5 border-b border-white/35 w-full text-center">Blog</a>
+                    <a href="pricing.html" class="py-5 border-b border-white/35 w-full text-center">Pricing</a>
+                    <a href="features.html" class="py-5 border-b border-white/35 w-full text-center">Features</a>
+                    <a href="index.html" aria-current="page" class="py-5 border-b border-white/35 w-full text-center">About</a>
+                    <a href="gumclaw.html" class="py-5 border-b border-white/35 w-full text-center">Gumclaw</a>
+                </div>
+            </nav>
+        </header>
+
+    <!-------------------------- landing page ------------------------>
+    <div class="relative w-full overflow-x-clip global-text-color">
+      <div class="max-w-6xl mx-auto flex items-center justify-center flex-col py-35 lg:py-50 px-10 text-center gap-8">
+        <h1 class="text-5xl sm:text-7xl lg:text-8xl font-sm">Go from 0 to $1</h1>
+        <p class="max-w-3xl text-xl sm:text-2xl font-medium">Everyone can earn their first dollar online. Just start with what you know, see what sticks, and get paid. It's that easy.</p>
+        <div class="flex gap-4 flex-col sm:flex-row w-full sm:w-auto px-8 md:px-15">
+          <!--------- Animated Button ---------->
+          <div class="relative group ">
+            <a href="#"
+              class="relative flex items-center justify-center z-2 animated-button px-8 py-4 text-xl font-normal rounded-sm h-15 cursor-pointer w-full translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2 ring">Start
+              Selling</a>
+            <span aria-hidden="true" class="absolute inset-0 bg-yellow-300 border border-black rounded-sm h-15 -z-1"></span>
+            <span aria-hidden="true"
+              class="absolute inset-0 bg-red-500 border border-black rounded-sm h-15 -z-2 translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
+          </div>
+          <!----- Search Form ------>
+          <form class="relative ">
+            <input
+              class="dark-grayfaint h-15 text-white text-xl font-medium px-6 rounded-sm w-full sm:w-100 focus:outline-none focus:ring-2 focus:ring-[#FF90E8]"
+              type="text" name="q" placeholder="Search Marketplace..." aria-label="Search marketplace">
+            <button type="submit" aria-label="Search" class="p-1 px-2 rounded-sm absolute right-3 top-3 cursor-pointer"><i
+                class="bi bi-search text-xl" aria-hidden="true"></i></button>
+          </form>
+        </div>
+        <div class="text-gray-400 flex sm:flex-row gap-2">
+          <p>Contribute or Fork</p>
+          <i class="bi bi-github" aria-hidden="true"></i>
+          <a href="#" class="underline">GitHub</a>
+        </div>
+        <!-------------------------- Coins ------------------------------->
+        <div aria-hidden="true">
+          <img class="hidden lg:block absolute top-130 right-30 w-50" src="Images/logo.svg" alt="">
+          <img class="hidden lg:block absolute top-20 left-20 w-40" src="Images/coin-2.svg" alt="">
+          <img class="hidden lg:block absolute top-10 right-50 w-36" src="Images/coin-3.svg" alt="">
+          <img class="hidden lg:block absolute top-60 right-10 w-50 -z-10" src="Images/coin-4.svg" alt="">
+          <img class="hidden lg:block absolute top-90 left-10 w-64 -z-10" src="Images/coin-5.svg" alt="">
+          <img class="lg:hidden absolute top-1/2 -right-10 w-35 -z-10" src="Images/coin-4.svg" alt="">
+          <img class="lg:hidden absolute -bottom-5 left-0 w-35 z-10" src="Images/coin-5.svg" alt="">
+          <img class="lg:hidden absolute top-10 -left-10 w-35 -z-10" src="Images/coin-2.svg" alt="">
+        </div>
+      </div>
+    </div>
+
+    <!-------------------------- Cards ------------------------------->
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="relative cards md:h-120 lg:flex-[2] px-2 md:px-0">
+          <h2 class="text-2xl font-semibold px-8 py-5">Sell Anything</h2>
+          <p class="md:pt-60 md:pr-80 pl-8 text-lg font-medium leading-6"> Video lessons. Monthly subscriptions.
+            Whatever!
+            Gumroad was created to help you experiment with all kinds of ideas and formats.</p>
+          <img class="md:absolute max-h-150 -top-15 -right-2" loading="lazy"
+            src="Images\ukulele-1.png"
+            alt="#">
+        </div>
+        <div class="md:h-120 lg:flex-1 cards relative z-50 overflow-hidden">
+          <h2 class="text-2xl font-semibold px-8 py-5">Make your own road</h2>
+          <p class="text-lg font-medium pl-6 pt-2 pr-3 lg:w-60 pb-5">Whether you need more balance, flexibility, or just
+            a different
+            gig, we make it easy to chart a new path.</p>
+          <img class="md:absolute bottom-0 left-0 z-1 h-80 lg:h-60 w-auto px-8 lg:px-0" loading="lazy"
+            src="Images\ukulele-2.png"
+            alt="#">
+        </div>
+
+      </div>
+      <div class="flex flex-col lg:flex-row gap-8 pt-10">
+        <div class="flex-1 md:h-120 cards">
+          <h2 class="text-2xl font-semibold px-8 py-5">Sell to anyone</h2>
+          <div class="flex gap-2 pb-3 px-5 sm:px-0">
+            <ul class="flex flex-col pt-10 lg:pt-20 pl-8 lg:pl-12 text-lg font-medium lg:pr-12 list-disc gap-3">
+              <li class="text-balance">Go from 0 to $1 and automated workflows.</li>
+              <li class="text-balance">Let your customers pay in their own currency.</li>
+              <li class="text-balance">Choose between one-time, recurring, or fixed-length payments in your currency of
+                choice.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cards lg:basis-180 md:h-120 relative ">
+          <h2 class="text-2xl font-semibold px-4 sm:px-8 py-5">Sell anywhere</h2>
+          <p class="md:pt-30 md:pr-100 px-5 py-5 text-lg font-medium">Create and customize your storefront with our
+            all-in-one
+            platform or choose to use your personal site instead.
+            Seamlessly connect your Gumroad account to thousands of apps in your current stack.</p>
+          <img class="w-[350px] pl-10 pb-10 md:absolute top-10 right-0 lg:left-90 md:h-100" loading="lazy"
+            src="Images/sell-anywhere-.png"
+            alt="#">
+        </div>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-8 pt-10">
+
+        <!--------------------------------- Card 1 ---------------------------->
+        <div class="cards flex-1 relative overflow-hidden p-6">
+
+          <div class="cards w-fit px-5 py-3 relative z-10">
+            <p class="text-lg font-medium">
+              Instead of building a company...
+            </p>
+          </div>
+
+          <img class="w-full max-w-[450px] mx-auto lg:absolute lg:bottom-10 lg:right-10" loading="lazy"
+            src="Images/side-project-1.svg"
+            alt="#">
+
+        </div>
+
+        <!---------------------------------- Card 2 ----------------------------------->
+        <div class="cards flex-1 relative overflow-hidden p-6 flex flex-col justify-between">
+
+          <img class="w-full max-w-[450px] mx-auto" loading="lazy"
+            src="Images\blog-post-circle.svg"
+            alt="#">
+
+          <div class="cards w-fit px-5 py-3 self-center lg:self-start lg:ml-10 -mt-6 relative z-10">
+            <p class="text-lg font-medium">
+              ...start selling a side project
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+    <!-------------------------- Text -------------------------------->
+    <div class="flex items-center justify-center my-30 px-10 mx-auto">
+      <h2 class="text-3xl md:text-5xl font-semibold text-center">You know all those great ideas you have?</h2>
+    </div>
+    <!-------------------------- Pill -------------------------------->
+    <div class="flex items-center justify-center mt-30 mb-10 md:px-10 mx-auto">
+      <div class="w-full lg:w-6xl h-80 bg-yellow-400 border border-black lg:rounded-[160px] p-7">
+        <div class="relative flex border border-black rounded-3xl lg:rounded-full h-full">
+          <!----------- Text 1 ----------->
+          <div class="absolute flex items-center gap-3 left-1/2 lg:left-[20%] -translate-x-1/2 lg:-translate-x-0 -translate-y-1/2 bg-yellow-400 pr-2">
+            <i class="bi bi-fast-forward-fill " aria-hidden="true"></i>
+            <h3 class="md:text-xl whitespace-nowrap lg:text-2xl text-weight -translate-y-1">The Gumroad Way</h3>
+          </div>
+          <!----------- Text 2 ----------->
+          <div class="absolute right-0 top-1/2 lg:top-0 lg:right-[20%] flex items-center gap-3 bg-yellow-400 translate-x-1/2 -translate-y-1/2 lg:translate-x-0 lg:-translate-y-1/2 rotate-90 lg:rotate-0 pr-3">
+            <i class="bi bi-fast-forward-fill " aria-hidden="true"></i>
+            <h3 class="md:text-xl whitespace-nowrap lg:text-2xl text-weight -translate-y-1">Start Small</h3>
+          </div>
+          <!----------- Text 3 ----------->
+          <div class="absolute bottom-0 left-1/2 lg:left-[20%] -translate-x-1/2 lg:-translate-x-0 translate-y-1/2 flex items-center gap-3 bg-yellow-400 pl-2">
+            <h3 class="md:text-xl whitespace-nowrap lg:text-2xl text-weight ">Get Better Together</h3>
+            <i class="bi bi-fast-forward-fill rotate-180" aria-hidden="true"></i>
+          </div>
+          <!----------- Text 4 ----------->
+          <div class="absolute flex items-center gap-3 bg-yellow-400 lg:right-[20%] bottom-1/2 lg:bottom-0 -translate-x-1/2 translate-y-1/2 lg:-translate-x-0 lg:translate-y-1/2 pl-2 rotate-90 lg:rotate-0">
+            <h3 class="md:text-xl lg:text-2xl text-weight whitespace-nowrap ">Learn Quickly</h3>
+            <i class="bi bi-fast-forward-fill rotate-180" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-------------------------- Text & Button ----------------------->
+    <div class="flex justify-center items-center max-w-4xl mx-auto flex-col text-center gap-5 px-5 global-text-color">
+      <h2 class="text-3xl md:text-5xl font-medium">We want you to try them, lots of them, and find out what works.</h2>
+      <p class="md:text-xl font-medium mb-3">You don't have to be a tech expert or even understand how to start a
+        business.
+        You just gotta take what you know and sell it.
+      </p>
+      <div class="relative group">
+        <a href="#"
+          class="relative z-2 flex animated-button text-xl rounded-sm font-medium px-6 sm:px-12 py-2 sm:py-4 translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2 cursor-pointer ring">Find
+          out
+          how</a>
+        <span aria-hidden="true" class="absolute z-1 inset-0 border border-black bg-yellow-300 rounded-sm px-6 sm:px-12 py-2 sm:py-4"></span>
+        <span aria-hidden="true"
+          class="absolute z-0 inset-0 border border-black bg-red-500 rounded-sm px-6 sm:px-12 py-2 sm:py-4 translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
+
+
+      </div>
+    </div>
+    <!-------------------------- Money Text -------------------------->
+    <div class="flex items-center justify-center my-30 flex-col global-text-color">
+      <p class="text-6xl sm:text-8xl md:text-9xl lg:text-[13rem] font-medium break-all text-center">$2,038,991</p>
+      <p class="flex text-2xl md:text-3xl font-medium pt-10 max-w-xl text-center">The amount of income earned by Gumroad
+        digital
+        entrepreneurs last week.</p>
+    </div>
+    <!-------------------------- Quotes ------------------------------>
+    <div class="grid lg:grid-cols-2 mx-auto max-w-6xl gap-10 px-5 lg:px-0 global-text-color">
+      <!-- Quote 1 -->
+      <div>
+        <div class="ring ring-gray-400 rounded-xl rounded-bl-none p-5 my-5 bg-dynamic-color">
+          <i class="bi bi-quote " aria-hidden="true"></i>
+          <p class="flex md:text-lg font-medium">I launched MaxPacks as an experimental side gig; but within 2 years
+            those
+            Procreate brushes were earning more than my 6-figure salary in CG.
+            Leaving in favor of Gumroad enabled me to explore other aspects of my art, develop new hobbies,
+            and finally prioritize my personal life.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <img class="rounded-full w-[50px] ring ring-gray-400" loading="lazy"
+            src="Images\max-full-1.png"
+            alt="#">
+          <div>
+            <p class="text-lg font-medium">Max Packs</p>
+            <p class="text-sm font-medium">Procreate Brush Creator</p>
+          </div>
+        </div>
+      </div>
+      <!-- Quote 2 -->
+      <div>
+        <div class="ring ring-gray-400 rounded-xl rounded-bl-none p-5 my-5 bg-dynamic-color">
+          <i class="bi bi-quote text-lg font-medium " aria-hidden="true"></i>
+          <p class="md:text-lg font-medium">I launched MaxPacks as an experimental side gig; but within 2 years those
+            Procreate brushes were earning more than my 6-figure salary in CG.
+            Leaving in favor of Gumroad enabled me to explore other aspects of my art.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <img class="rounded-full w-[50px] ring ring-gray-400" loading="lazy"
+            src="Images\max-full-1.png"
+            alt="#">
+          <div>
+            <p class="text-lg font-medium">Max Packs</p>
+            <p class="text-sm font-medium">Procreate Brush Creator</p>
+          </div>
+        </div>
+      </div>
+      <!-- Quote 3 -->
+
+      <div>
+        <div class="ring ring-gray-400 rounded-xl rounded-bl-none p-5 my-5 bg-dynamic-color">
+          <i class="bi bi-quote " aria-hidden="true"></i>
+          <p class="flex md:text-lg font-medium">I launched MaxPacks as an experimental side gig; but within 2 years
+            those Procreate brushes were earning more than my 6-figure salary in CG.
+            Leaving in favor of Gumroad enabled me to explore other aspects of my art, develop new hobbies,
+            and finally prioritize my personal life.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <img class="rounded-full w-[50px] ring ring-gray-400" loading="lazy"
+            src="Images\max-full-1.png"
+            alt="#">
+          <div>
+            <p class="text-lg font-medium">Max Packs</p>
+            <p class="text-sm font-medium">Procreate Brush Creator</p>
+          </div>
+        </div>
+      </div>
+      <!-- Quote 4 -->
+      <div>
+        <div class="ring ring-gray-400 rounded-xl rounded-bl-none p-5 my-5 bg-dynamic-color">
+          <i class="bi bi-quote " aria-hidden="true"></i>
+          <p class="flex md:text-lg font-medium">I launched MaxPacks as an experimental side gig; but within 2 years
+            those Procreate brushes were earning more than my 6-figure salary in CG.
+            Leaving in favor of Gumroad enabled me to explore other aspects of my art, develop new hobbies,
+            and finally prioritize my personal life.
+          </p>
+        </div>
+        <div class="flex gap-4">
+          <img class="rounded-full w-[50px] ring ring-gray-400" loading="lazy"
+            src="Images\max-full-1.png"
+            alt="#">
+          <div>
+            <p class="text-lg font-medium">Max Packs</p>
+            <p class="text-sm font-medium">Procreate Brush Creator</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-------------------------- Text-2 ------------------------------>
+    <div class="flex items-center flex-col justify-center gap-5 mt-40 max-w-6xl mx-auto text-center global-text-color">
+      <h2 class="text-3xl md:text-6xl lg:text-7xl font-medium">Unlimited possibilities</h2>
+      <p class="md:text-lg font-medium">Discover the best-selling products and creators on Gumroad</p>
+    </div>
+    <!-------------------------- Horizontal Scroll ------------------->
+    <div class="overflow-hidden flex flex-col justify-center gap-5 py-30 lg:py-40">
+      <!-------------------------------- row 1 ---------------------------->
+      <div class="scroll">
+        <div class="flex flex-row gap-4 ">
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\drawing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl flex items-center font-normal p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">procreate</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\animation.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">meditation</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\design.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">hypnosis</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">manga</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">investing</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">mockup</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">hypnosis</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\crafts.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">investing</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\drawing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">procreate</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">concepting</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">manga</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\animation.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">3d
+              model</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\design.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">textures</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">motion
+              template</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">comics</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">meditation</a>
+          </div>
+        </div>
+      </div>
+      <!-------------------------------- row 2 ---------------------------->
+      <div class="scroll">
+        <div class="flex flex-row gap-4 ">
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\education.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl flex items-center font-normal p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">Education</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\sports.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">sports</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\music.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">ableton</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\film.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">film</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\sports.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">workout
+              program</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">soundscape</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\design.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">movies</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\writing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">stories</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\film.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">vr
+              jazz</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\education.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">certification</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\writing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">poetry</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">
+              model</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\crafts.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">programming</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">motion
+              template</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\animation.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">motion</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">custom
+              work</a>
+          </div>
+        </div>
+      </div>
+      <!-------------------------------- row 3 ---------------------------->
+      <div class="scroll">
+        <div class="flex flex-row gap-4 ">
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\writing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl flex items-center font-normal p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">interior
+              design</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\photography.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">panel
+              design</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">filtering</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">concept
+              illustrations</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">movement</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\crafts.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">printable</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\music.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">singles</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\drawing.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">painting</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">composition
+              model</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\design.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">outdoor</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\software.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">automation
+              template</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\comics.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">portrait</a>
+          </div>
+          <div class="flex gap-2 items-center">
+            <img class="scroll-img" src="Images\audio.svg" alt="#">
+            <a href="#"
+              class="pill global-text-color bg-dynamic-color text-2xl font-normal flex items-center p-2 h-auto w-auto transition-all duration-150 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[4px_4px_0_0_var(--accent)]">sfx</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-------------------------- Cards ------------------------------->
+    <div class="max-w-6xl gap-10 flex flex-col lg:flex-row mx-auto px-5 lg:px-0">
+      <div class="w-full lg:w-3xl gap-10 flex flex-col">
+        <div class="cards flex items-center justify-center h-40 lg:py-6">
+          <h2 class="text-2xl lg:text-4xl text-center">Don't take risks. That's scary!</h2>
+        </div>
+        <div class="cards max-h-120 relative flex justify-center p-5">
+          <div>
+            <img class="w-auto" loading="lazy"
+              src="Images\blog-post-circle.svg"
+              alt="#">
+            <p class="cards absolute top-5 left-15 px-2 sm:py-4 py-2 sm:px-6 sm:text-lg font-medium">Instead of selling
+              a book...</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="w-full lg:w-3xl gap-10 flex flex-col">
+        <div class="cards max-h-120 relative flex justify-center p-5">
+          <div>
+            <img loading="lazy"
+              src="Images\blog-post-circle-2.svg"
+              alt="#">
+            <p class="cards p-2 sm:p-4 absolute bottom-5 left-20">...start by selling a blog post!</p>
+          </div>
+        </div>
+        <div class="cards flex items-center justify-center h-40 lg:py-6">
+          <h2 class="text-2xl lg:text-4xl text-center">Place small bets. That's exciting!</h2>
+        </div>
+      </div>
+
+    </div>
+    <!-------------------------- Text & Button ----------------------->
+    <div class="max-w-4xl mx-auto text-center py-30">
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-semibold global-text-color">Share your work. Someone out there needs it.</h2>
+      <div class="relative inline-block group">
+        <a href="#"
+          class="relative z-2 flex justify-center items-center animated-button ring text-xl py-4 px-10 mt-20 mb-10 rounded-[3px] translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2 cursor-pointer">Start
+          Selling</a>
+        <span aria-hidden="true" class="absolute z-1 inset-0 border border-block bg-yellow-300 py-4 px-10 mt-20 mb-10 rounded-[3px]"></span>
+        <span aria-hidden="true"
+          class="absolute z-0 inset-0 border border-black bg-red-500 py-4 px-10 mt-20 mb-10 rounded-[3px] translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
+      </div>
+    </div>
+    <!-------------------------- Full Image -------------------------->
+    <div>
+      <img class="w-full object-cover" loading="lazy"
+        src="Images\new-sale-.svg"
+        alt="#">
+    </div>
+    <!-------------------------- footer ------------------------------>
+    <footer
+      class="bg-black text-white flex flex-col justify-between lg:flex-row gap-20 md:gap-30 w-full px-8 md:px-20 py-20">
+      <!-- First -->
+      <div class="flex max-w-3xl">
+        <div class="flex flex-col gap-6 lg:gap-15">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium">Subscribe to get tips and tactics to grow the way you
+            want.</h2>
+          <form class="flex flex-row gap-2">
+            <input
+              class="w-full border border-gray-600 h-12 rounded-sm px-4 focus:outline-none focus:ring-2 focus:ring-[#FF90E8]"
+              type="email" name="email" placeholder="Your email address" aria-label="Email address">
+            <div class="relative group">
+              <button type="submit" aria-label="Subscribe"
+                class="flex relative border border-black z-3 items-center justify-center bgColor-pink rounded-sm h-12 w-17 cursor-pointer translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-arrow-right text-black" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fill-rule="evenodd"
+                    d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                </svg></button>
+              <span aria-hidden="true" class="absolute z-2 inset-0 px-7 rounded-sm border border-black bg-yellow-300"></span>
+              <span aria-hidden="true"
+                class="absolute z-1 inset-0 px-7 rounded-sm border border-black bg-red-500 translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
+            </div>
+          </form>
+          <div class="flex gap-2">
+            <img class="w-6 h-auto" loading="lazy"
+              src="Images\gumroad-icon.png"
+              alt="#">
+            <p>Ⓒ Gumroad, Inc.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Second -->
+      <div class="flex gap-15 w-full max-w-3xl flex-col">
+        <div class="flex flex-col gap-20">
+          <div class="flex flex-row">
+            <div class="flex-1 flex flex-col gap-4">
+              <a class="hover:text-[#FF90E8]" href="#">Discover</a>
+              <a class="hover:text-[#FF90E8]" href="#">Blog</a>
+              <a class="hover:text-[#FF90E8]" href="#">Pricing</a>
+              <a class="hover:text-[#FF90E8]" href="#">Features</a>
+              <a class="hover:text-[#FF90E8]" href="#">About</a>
+              <a class="hover:text-[#FF90E8]" href="#">Jobs</a>
+              <a class="hover:text-[#FF90E8]" href="#">Small Bets</a>
+            </div>
+            <div class="flex-1 flex flex-col gap-4">
+              <a class="hover:text-[#FF90E8]" href="#">Help</a>
+              <a class="hover:text-[#FF90E8]" href="#">Board meetings</a>
+              <a class="hover:text-[#FF90E8]" href="#">Terms of Service</a>
+              <a class="hover:text-[#FF90E8]" href="#">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between">
+          <a href="#" aria-label="X (Twitter)" class="flex">
+            <svg class="hover:fill-[#FF90E8]" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+              fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="flex">
+            <svg class="hover:fill-[#FF90E8]" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+              fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M16 8.049c0-4.446-3.582-8.049-8-8.049C3.583 0 .001 3.603.001 8.049c0 4.017 2.926 7.348 6.75 7.951v-5.625h-2.03V8.049h2.03V6.275c0-2.007 1.194-3.113 3.022-3.113.876 0 1.794.156 1.794.156v1.977h-1.016c-1 0-1.312.621-1.312 1.258v1.51h2.23l-.356 2.326h-1.874V16c3.824-.603 6.75-3.934 6.75-7.951z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="flex">
+            <svg class="hover:fill-[#FF90E8]" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+              fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="flex">
+            <svg class="hover:fill-[#FF90E8]" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+              fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest" class="flex">
+            <svg class="hover:fill-[#FF90E8]" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
+              fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+    </footer>
+
+  </main>
+
+
+  <script>
+    // Dark mode toggle
+    (function () {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () =>
+      document.documentElement.setAttribute("data-theme", media.matches ? "dark" : "light");
+      apply();
+      media.addEventListener("change", apply);
+    })();
+
+    const hamToggle = document.querySelector("#hamToggle");
+    const dropMenu = document.querySelector("#dropMenu");
+    const buttonRotNeg = document.querySelector("#buttonRotNeg");
+    const buttonRot = document.querySelector("#buttonRot");
+
+    hamToggle.addEventListener("click", () => {
+      const isOpen = dropMenu.classList.toggle("dropdown-visible");
+      buttonRotNeg.classList.toggle("hamButtonRotateNeg", isOpen);
+      buttonRot.classList.toggle("hamButtonRotate", isOpen);
+      hamToggle.setAttribute("aria-expanded", String(isOpen));
+      dropMenu.toggleAttribute("inert", !isOpen);
+    });
+  </script>
+
+</body>
+
+</html>

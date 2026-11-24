@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>discovery</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <style type="text/tailwindcss">
+
+    @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+    :root {/* light mode */
+      --white: #fff;
+       --pink: #FF90E8;
+       --black: #000;; 
+      --card-shadow: #242423;
+      --pill: var(--white);
+      --text-color:var(--black);
+      --dropdown-hover: #1d1d1d;
+      --accent: var(--black);
+      --button-text-color:var(--white); 
+      --login-color: #f7f3f3; 
+      --hover-color: var(--pink);
+  
+    }
+
+    [data-theme = dark]{/* dark mode */
+      --card-shadow: #e7e7e7;
+      --text-color: var(--white);
+      --pill:var(--black);
+      --dropdown-hover:#ebebeb ;
+      --accent: var(--pink);
+      --button-text-color: #f1f1f1;
+       --login-color: #242424;
+      --hover-color: var(--white);
+    }
+
+    /* colors */
+    @theme static {
+      --color-brand-pink: #ff90e8;
+      --color-surface: #242423;
+      --color-line: #636363;
+    }
+
+    @layer components {
+      .invisible-scrollbar { scrollbar-width: none; }
+      .invisible-scrollbar::-webkit-scrollbar { display: none; }
+
+      .login-button {
+      background-color: var(--login-color);
+      color: var(--dropdown-hover);
+    }
+
+    .login-button:hover {
+      background-color:  #FF90E8;;
+      color:#000;
+    }
+    .selling-button {
+      background-color: var(--text-color);
+      color: var(--pill);
+    }
+    .selling-button:hover {
+      background-color:  #FF90E8;;
+      color: #000;
+    }
+    .global-text-color{
+      color: var(--text-color);
+    }
+    .sidebar{
+      background-color: var(--pill);
+      color: var(--text-color);
+    }
+
+    .card {
+        border-radius: 0.3rem;
+        border: 1px solid var(--color-line);
+        overflow: hidden;
+        transition: box-shadow 0.15s ease-in-out;
+        background-color: var(--login-color);
+        color: var(--text-color);
+    }
+      .card:hover { box-shadow: 0.25rem 0.25rem var(--card-shadow);}
+
+      .nav-pill {
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        cursor: pointer;
+        border-radius: 9999px;
+        padding: 0.25rem 0.75rem;
+        color: var(--text-color);
+        transition: all 0.15s;
+      }
+      .group:hover > .nav-pill { transform: translate(-0.25rem, -0.25rem);  box-shadow: 0 0 0 1px #6a7282; background-color: var(--pill); }
+
+      .nav-pill-shadow {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        transition: background-color 0.15s;
+      }
+      .group:hover > .nav-pill-shadow { background-color: var(--text-color); }
+
+      .dropdown-panel {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 20;
+        margin-top: 0.25rem;
+        display: none;
+        width: 12.5rem;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        border-right: 4px solid #fff;
+        border-bottom: 4px solid #fff;
+        text-decoration: underline;
+      }
+      .dropdown-panel.is-open { display: flex; }
+      .dropdown-panel a { padding: 1rem; }
+      .dropdown-panel a:hover { background-color: var(--text-color); color: var(--dropdown-hover) }
+      .dropdown-panel img { position: absolute; bottom: -1.75rem; left: 2.5rem; pointer-events: none; }
+    }
+  </style>
+</head>
+
+<body class="dark:bg-surface bg-gray-100">
+
+  <!-- header -->
+  <header class="border-b border-line">
+    <nav class="py-8 px-5 lg:px-15 flex flex-col">
+
+      <!-- logo, search, buttons -->
+      <div class="flex flex-col lg:flex-row items-start gap-4 lg:items-center justify-between lg:pb-5">
+        <div class="w-full lg:w-[20rem]">
+          <a href="index.html">
+            <img class="dark:invert w-64"
+              src="Images\logo.svg"
+              alt="Gumroad Logo">
+          </a>
+        </div>
+
+        <div class="flex w-full items-center justify-end">
+          <div class="w-full">
+            <input type="search" placeholder="Search products" aria-label="Search products" class="w-full pl-4 bg-white dark:bg-black h-12 rounded-sm border border-gray-600 text-gray-800 dark:text-gray-300
+                     focus:outline focus:ring-3 focus:ring-brand-pink">
+          </div>
+
+          <!-- mobile menu button -->
+          <button type="button" id="openSidebarButton" aria-label="Open menu"
+            class="relative group w-18 flex items-end justify-end cursor-pointer lg:hidden">
+            <span
+              class="absolute -top-[1.4rem] transition-transform duration-150 group-hover:-translate-y-1 group-hover:-translate-x-1 border border-gray-500 rounded-sm bg-black px-2 py-1 z-10">
+              <i class="bi bi-filter text-3xl text-gray-400"></i>
+            </span>
+            <span aria-hidden="true"
+              class="absolute -top-[1.4rem] transition-transform duration-150 group-hover:translate-y-1 group-hover:translate-x-1 rounded-sm bg-black px-2 py-1 z-0">
+              <i class="bi bi-filter text-3xl text-gray-400"></i>
+            </span>
+          </button>
+
+          <!-- login / start selling -->
+          <div class="hidden lg:flex h-12 gap-2 ml-3">
+            <div class="relative flex items-center h-full justify-center group">
+              <a href="#"
+                class="flex items-center justify-center w-20 h-full border login-button border-gray-600 rounded-sm cursor-pointer transition-transform duration-150 group-hover:-translate-x-1 group-hover:-translate-y-1 z-10">Login</a>
+              <span aria-hidden="true"
+                class="absolute nav-pill-shadow h-full w-20 rounded-sm z-0"></span>
+            </div>
+            <div class="relative flex group h-full">
+              <a href="#"
+                class="flex items-center justify-center h-full w-30 rounded-sm border border-gray-600  selling-button cursor-pointer hover:bg-brand-pink transition-all duration-150 group-hover:-translate-x-1 group-hover:-translate-y-1 z-10">Start
+                Selling</a>
+              <span aria-hidden="true" class="absolute w-30 h-full rounded-sm nav-pill-shadow z-0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- category pills (desktop) -->
+      <div class="hidden lg:flex flex-wrap items-center gap-2" id="menu">
+
+        <div class="relative group flex">
+          <a href="#" class="nav-pill dark:bg-surface">All</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+        </div>
+
+        <!-- Drawing & Painting -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Drawing &amp; Painting</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-100 bg-blue-200">
+            <a href="#">All Drawing &amp; Painting</a>
+            <a href="#">Artwork &amp; Commissions</a>
+            <a href="#">Digital Illustration</a>
+            <a href="#">Traditional Art</a>
+            <img src="Images\animation.svg" alt="">
+          </div>
+        </div>
+
+        <!-- 3D -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">3D</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-170 bg-[#23A094]">
+            <a href="#">All 3D</a>
+            <a href="#">3D Assets</a>
+            <a href="#">3D Modelling</a>
+            <a href="#">Animating</a>
+            <a href="#">AR/VR</a>
+            <a href="#">Avatars</a>
+            <a href="#">Character Design</a>
+            <a href="#">Rigging</a>
+            <a href="#">Textures</a>
+            <a href="#">VR Chat</a>
+            <img src="Images\games.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Design</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-215 bg-[#FFC900]">
+            <a href="#">All Design</a>
+            <a href="#">Architecture</a>
+            <a href="#">Branding</a>
+            <a href="#">Entertainment Design</a>
+            <a href="#">Fashion Design</a>
+            <a href="#">Fonts</a>
+            <a href="#">Graphics</a>
+            <a href="#">Icons</a>
+            <a href="#">Industrial Design</a>
+            <a href="#">Interior Design</a>
+            <a href="#">Package &amp; Packaging</a>
+            <a href="#">UI &amp; Web</a>
+            <a href="#">Wallpaper</a>
+            <img src="Images\design.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Music & Sound Design -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Music &amp; Sound Design</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-110 bg-[#F1F333]">
+            <a href="#">All Music &amp; Sound Design</a>
+            <a href="#">Dance &amp; Theater</a>
+            <a href="#">Instruments</a>
+            <a href="#">Sound Design</a>
+            <a href="#">Vocal</a>
+            <img src="Images\music.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Films -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Films</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#23A094]">
+            <a href="#">All Films</a>
+            <a href="#">Comedy</a>
+            <a href="#">Dance</a>
+            <a href="#">Documentary</a>
+            <a href="#">Movie</a>
+            <a href="#">Performance</a>
+            <a href="#">Short Film</a>
+            <a href="#">Sports Events</a>
+            <a href="#">Theater</a>
+            <a href="#">Video Production</a>
+            <a href="#">Videography</a>
+            <img src="Images\film.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Self Improvement -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Self Improvement</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#DC341E]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\education.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Software Development (TODO) -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Software Development</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#23A094]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\software.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Business & Money (TODO) -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Business &amp; Money</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#FFC900]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\music.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Gaming (TODO) -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Gaming</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#F1F333]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\games.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Education (TODO) -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Education</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#23A094]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\education.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Photography (TODO) -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface">Photography</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel h-190 bg-[#23A094]">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <a href="#">Philosophy</a>
+            <a href="#">Psychology</a>
+            <a href="#">Productivity</a>
+            <a href="#">Spiritual</a>
+            <a href="#">Travel</a>
+            <a href="#">Wellness</a>
+            <img src="Images\photography.svg" alt="">
+          </div>
+        </div>
+
+        <!-- Comics & Graphic Novels -->
+        <div class="relative group flex">
+          <a href="#" class="nav-pill dark:bg-surface">Comics &amp; Graphic Novels</a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+        </div>
+
+        <!-- More -->
+        <div class="relative group flex" data-dropdown>
+          <a href="#" class="nav-pill dark:bg-surface gap-2">More<i class="bi bi-chevron-down text-sm"></i></a>
+          <span aria-hidden="true" class="nav-pill-shadow"></span>
+          <div class="dropdown-panel left-auto right-0 h-110 bg-[#0a0a0a] text-white [&>a:hover]:text-black">
+            <a href="#">All Self Improvement</a>
+            <a href="#">Cooking</a>
+            <a href="#">Crafting</a>
+            <a href="#">Reading</a>
+            <a href="#">Outdoor</a>
+            <img src="Images\music.svg" alt="">
+          </div>
+        </div>
+      </div>
+
+      <!-- sidebar overlay -->
+      <div class="fixed inset-0 z-90 hidden lg:hidden backdrop-blur-[10px]" id="sidebarOverlay">
+        <button type="button" aria-label="Close menu" class="absolute top-4 left-70 z-100">
+          <i class="bi bi-x-circle global-text-color text-3xl"></i>
+        </button>
+      </div>
+
+      <!-- sidebar -->
+      <div class="hidden lg:hidden overflow-y-auto fixed top-0 left-0 overscroll-contain w-65 h-dvh sidebar z-100"
+        id="sidebar">
+        <div class="flex h-20 justify-between gap-5 border-b dark:border-white/30 border-black/30 p-4">
+          <div class="flex h-full w-full">
+            <a href="#"
+              class="flex items-center justify-center h-full w-full border border-gray-600 rounded-sm cursor-pointer">Log
+              in</a>
+          </div>
+          <div class="flex h-full w-full">
+            <a href="#"
+              class="flex items-center justify-center h-full w-full border border-gray-600 dark:bg-white bg-black dark:text-black text-white  rounded-sm cursor-pointer">Start
+              Selling</a>
+          </div>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <a href="#">All</a>
+          </div>
+
+          <!-- Dropdown Category -->
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Drawing &amp; Painting</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Drawings &amp; Paintings</li>
+              <li class="py-2">Artwork &amp; Commissions</li>
+              <li class="py-2">Digital Illustration</li>
+              <li class="py-2">Traditional Art</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>3D</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All 3D</li>
+              <li class="py-2">3D Assets</li>
+              <li class="py-2">3D Modelling</li>
+              <li class="py-2">Animating</li>
+              <li class="py-2">AR/VR</li>
+              <li class="py-2">Avatars</li>
+              <li class="py-2">Character Design</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Design</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Design</li>
+              <li class="py-2">Architecture</li>
+              <li class="py-2">Branding</li>
+              <li class="py-2">Entertainment Design</li>
+              <li class="py-2">Fashion Design</li>
+              <li class="py-2">Fonts</li>
+              <li class="py-2">Graphics</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Music &amp; Sound Design</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Music &amp; Sound Design</li>
+              <li class="py-2">Composition</li>
+              <li class="py-2">Dance &amp; Theater</li>
+              <li class="py-2">Instruments</li>
+              <li class="py-2">Music Theory</li>
+              <li class="py-2">Sound Design</li>
+              <li class="py-2">Singing</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Films</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Films</li>
+              <li class="py-2">Comedy</li>
+              <li class="py-2">Dance</li>
+              <li class="py-2">Documentary</li>
+              <li class="py-2">Movie</li>
+              <li class="py-2">Performance</li>
+              <li class="py-2">Short Film</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Self Improvement</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Self Improvement</li>
+              <li class="py-2">Cooking</li>
+              <li class="py-2">Crafts &amp; DIY</li>
+              <li class="py-2">Dating &amp; Relationships</li>
+              <li class="py-2">Outdoors</li>
+              <li class="py-2">Philosophy</li>
+              <li class="py-2">Productivity</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Gaming</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Gaming</li>
+              <li class="py-2">Streaming</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Software Development</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Software Development</li>
+              <li class="py-2">App Development</li>
+              <li class="py-2">Cybersecurity</li>
+              <li class="py-2">Hardware</li>
+              <li class="py-2">PHP Scripts</li>
+              <li class="py-2">Programming</li>
+              <li class="py-2">Software &amp; Plugins</li>
+              <li class="py-2">Web Development</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Education</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Education</li>
+              <li class="py-2">Classroom</li>
+              <li class="py-2">English</li>
+              <li class="py-2">History</li>
+            </ul>
+          </details>
+
+          <details class="group p-4 border-b dark:border-white/30 border-black/30 cursor-pointer">
+            <summary class="flex flex-row justify-between list-none">
+              <span>Business &amp; Money</span>
+              <i class="bi bi-chevron-down text-sm -rotate-90 transition-transform group-open:rotate-0"></i>
+            </summary>
+            <ul class="ml-3">
+              <li class="py-2 pt-3">All Business &amp; Money</li>
+              <li class="py-2">Accounting</li>
+              <li class="py-2">Entrepreneurship</li>
+              <li class="py-2">Gigs &amp; Side Projects</li>
+              <li class="py-2">Investing</li>
+              <li class="py-2">Management &amp; Leadership</li>
+              <li class="py-2">Marketing &amp; Sales</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="px-5 lg:px-15 py-15 flex flex-col gap-4">
+    <h1 class="sr-only">Discover products</h1>
+
+    <!-- featured products -->
+    <div class="flex items-center justify-between global-text-color gap-4">
+      <h2 class="text-xl font-semibold">Featured products</h2>
+      <div class="flex gap-4">
+        <button type="button" id="leftButton" aria-label="Scroll left" class="cursor-pointer"><i
+            class="bi bi-arrow-left"></i></button>
+        <button type="button" id="rightButton" aria-label="Scroll right" class="cursor-pointer"><i
+            class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto overflow-y-hidden invisible-scrollbar flex flex-row gap-6 pb-2" id="scrollable">
+
+      <!-- featured cards -->
+      <article class="card flex flex-col lg:flex-row min-w-[16rem] h-[30rem] lg:min-w-[44rem] lg:h-[24rem]">
+        <figure class="aspect-square overflow-hidden bg-gray-300 h-[60%] lg:h-auto lg:w-[55%]">
+          <img class="object-cover w-full h-full" src="Images\SuperCharge.png"
+            alt="SuperCharge">
+        </figure>
+        <div class=" flex flex-1 flex-col justify-between border-t lg:border-t-0 lg:border-l">
+          <div class="flex flex-col gap-3 p-2 lg:p-4">
+            <h3 class="text-lg lg:text-xl font-semibold">SuperCharge</h3>
+            <p class="opacity-50">This tool gives you greater control over the charging process of your Mac and adds
+              additional functionality to tweak the way you want it to work.</p>
+          </div>
+          <div class="border-t lg:border-t-0 border-gray-500">
+            <div class="p-2 lg:p-4 flex flex-row lg:flex-col justify-between items-center lg:items-start">
+              <p class="lg:pb-3">Price: xxx</p>
+              <p>4.5/5</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card flex flex-col lg:flex-row min-w-[16rem] h-[30rem] lg:min-w-[44rem] lg:h-[24rem]">
+        <figure class="aspect-square overflow-hidden bg-gray-300 h-[60%] lg:h-auto lg:w-[55%]">
+          <img class="object-cover w-full h-full" src="Images\Digital comic.jpg"
+            alt="Digital Comics">
+        </figure>
+        <div class="flex flex-1 flex-col justify-between border-t lg:border-t-0 lg:border-l">
+          <div class="flex flex-col gap-3 p-2 lg:p-4">
+            <h3 class="text-lg lg:text-xl font-semibold">Digital Comics</h3>
+            <p class="opacity-50">Suburbia and sci-fi collide in "Tourists", the reality bending journey of a high
+              school coach who wields incredible strength and agility, a student whose emotions have the power to level
+              a city...</p>
+          </div>
+          <div class="border-t lg:border-t-0 border-gray-500">
+            <div class="p-2 lg:p-4 flex flex-row lg:flex-col justify-between items-center lg:items-start">
+              <p class="lg:pb-3">Price: xxx</p>
+              <p>4.5/5</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card flex flex-col lg:flex-row min-w-[16rem] h-[30rem] lg:min-w-[44rem] lg:h-[24rem]">
+        <figure class="aspect-square overflow-hidden bg-gray-300 h-[60%] lg:h-auto lg:w-[55%]">
+          <img class="object-cover w-full h-full" src="Images\80s Remix.jpg" alt="80s Remix">
+        </figure>
+        <div class="flex flex-1 flex-col justify-between border-t lg:border-t-0 lg:border-l">
+          <div class="flex flex-col gap-3 p-2 lg:p-4">
+            <h3 class="text-lg lg:text-xl font-semibold">80s Remix</h3>
+            <p class="opacity-50">Remix your entire music library with this nostalgic tool to give them a new feel and
+              sound.</p>
+          </div>
+          <div class="border-t lg:border-t-0 border-gray-500">
+            <div class="p-2 lg:p-4 flex flex-row lg:flex-col justify-between items-center lg:items-start">
+              <p class="lg:pb-3">Price: xxx</p>
+              <p>4.5/5</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card flex flex-col lg:flex-row min-w-[16rem] h-[30rem] lg:min-w-[44rem] lg:h-[24rem]">
+        <figure class="aspect-square overflow-hidden bg-gray-300 h-[60%] lg:h-auto lg:w-[55%]">
+          <img class="object-cover w-full h-full" src="Images\Video Remix.png"
+            alt="Super Rez | Davinci Resolve">
+        </figure>
+        <div class="flex flex-1 flex-col justify-between border-t lg:border-t-0 lg:border-l">
+          <div class="flex flex-col gap-3 p-2 lg:p-4">
+            <h3 class="text-lg lg:text-xl font-semibold">Super Rez | Davinci Resolve</h3>
+            <p class="opacity-50">Increase the resolution of your video projects with this powerful tool.</p>
+          </div>
+          <div class="border-t lg:border-t-0 border-gray-500">
+            <div class="p-2 lg:p-4 flex flex-row lg:flex-col justify-between items-center lg:items-start">
+              <p class="lg:pb-3">Price: xxx</p>
+              <p>4.5/5</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- on the market -->
+    <div class="sm:flex justify-between global-text-color items-center py-8 lg:py-0">
+      <h2 class="lg:pt-12 lg:pb-5 text-lg">On the Market</h2>
+      <!-- sort tabs -->
+      <div class="sm:flex pt-4 sm:pt-0 gap-4">
+        <button type="button"
+          class="ring ring-white/40 bg-black rounded-full cursor-pointer px-3 py-1 text-white text-lg">Trending</button>
+        <button type="button" class="hover:ring cursor-pointer rounded-full px-3 py-1 text-lg">Best
+          Selling</button>
+        <button type="button" class="hover:ring cursor-pointer rounded-full px-3 py-1 text-lg">New</button>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row">
+
+      <!-- Left Side Filter -->
+      <div class="w-full lg:w-sm lg:mr-12 pb-10 lg:pb-0">
+        <div class="flex flex-col border border-line sidebar">
+          <h3 class="border-b border-line p-4">Filters</h3>
+
+          <!-- Tags -->
+          <details class="group border-b border-line p-4">
+            <summary class="flex items-center justify-between list-none cursor-pointer">Tags
+              <i class="bi bi-chevron-right transition-transform group-open:rotate-90"></i>
+            </summary>
+            <ul class="pb-2 pt-4">
+              <li><label class="cursor-pointer flex items-center justify-between">vrChat<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Template<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Free<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Discount<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+            </ul>
+          </details>
+
+          <!-- Contains -->
+          <details class="group border-b border-line p-4">
+            <summary class="flex items-center justify-between list-none cursor-pointer">Contains
+              <i class="bi bi-chevron-right transition-transform group-open:rotate-90"></i>
+            </summary>
+            <ul class="pb-2 pt-4">
+              <li><label class="cursor-pointer flex items-center justify-between">vrChat<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Template<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Free<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Discount<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+            </ul>
+          </details>
+
+          <!-- Price -->
+          <details class="group border-b border-line p-4">
+            <summary class="flex items-center justify-between list-none cursor-pointer">Price
+              <i class="bi bi-chevron-right transition-transform group-open:rotate-90"></i>
+            </summary>
+            <ul class="pb-2 pt-4">
+              <li><label class="cursor-pointer flex items-center justify-between">vrChat<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Template<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Free<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Discount<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+            </ul>
+          </details>
+
+          <!-- Ratings -->
+          <details class="group p-4">
+            <summary class="flex items-center justify-between list-none cursor-pointer">Ratings
+              <i class="bi bi-chevron-right transition-transform group-open:rotate-90"></i>
+            </summary>
+            <ul class="pb-2 pt-4">
+              <li><label class="cursor-pointer flex items-center justify-between">vrChat<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Template<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Free<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+              <li><label class="cursor-pointer flex items-center justify-between">Discount<input type="checkbox"
+                    class="w-4 h-4"></label></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <!-- product grid -->
+      <div class="flex flex-col flex-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\SavingsGen.jpg" alt="SavingsGen" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">SavingsGen</h3>
+                <p class="opacity-50 text-sm">Ever felt like you're lacking time to manage your finances? Well we've got
+                  just the thing for you.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Calender.png" alt="Home Calendar" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Home Calendar</h3>
+                <p class="opacity-50 text-sm">Your one stop solution for managing your house activities. Planning your
+                  next? All you have to do is note it down and Home Calendar will remind you.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\GridPro.jpg" alt="GridPro" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">GridPro</h3>
+                <p class="opacity-50 text-sm">Join a community of programmers and delve into the world of coding with
+                  like minded people.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\ImSound.png" alt="ImSound" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">ImSound</h3>
+                <p class="opacity-50 text-sm">Create immersive soundscapes for your projects.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Bokeh Maker.png" alt="Bokeh Maker" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Bokeh Maker</h3>
+                <p class="opacity-50 text-sm">Create realistic bokeh using advanced techniques that mimic professional
+                  and film lenses.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\SpotifyList.jpg" alt="Spotify List" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Spotify List</h3>
+                <p class="opacity-50 text-sm">Download and create a list from a playlist and create links for download
+                </p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Digital Comics 2.jpg" alt="Stellizer" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Stellizer</h3>
+                <p class="opacity-50 text-sm">Capture stunning audio and synchronize it with visuals.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Collage.png" alt="Collage" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Collage</h3>
+                <p class="opacity-50 text-sm">Create stunning looking collages with ease.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Trading Journal.png" alt="Trading Journal"
+                loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Trading Journal</h3>
+                <p class="opacity-50 text-sm">Keep track of your trades and improve your strategy.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Golf.png" alt="Golfer Playbook"
+                loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Golfer Playbook</h3>
+                <p class="opacity-50 text-sm">Keep track of your golf shots with this handy guide.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\LanguageMaker.png" alt="Language Maker" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Language Maker</h3>
+                <p class="opacity-50 text-sm">Learn to create your own custom language.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+
+          <article class="card flex flex-col">
+            <figure class="aspect-square overflow-hidden bg-gray-300">
+              <img class="object-cover w-full h-full"
+                src="Images\Gardening.jpg" alt="Pot Gardening" loading="lazy">
+            </figure>
+            <div class="p-3 flex flex-1 flex-col border-t border-gray-300">
+              <div class="flex flex-col gap-2 lg:gap-3">
+                <h3 class="text-lg lg:text-xl font-semibold">Pot Gardening</h3>
+                <p class="opacity-50 text-sm">Optimize your gardening skills and enjoy the fruits of your labour.</p>
+                <p><i class="bi bi-star-fill mr-1"></i>4.5/5</p>
+              </div>
+            </div>
+            <div class="border-t border-line pt-2">
+              <p class="p-3">Price: xxx</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="flex justify-center mt-10">
+          <button type="button"
+            class="ring px-4 py-2 rounded-sm bg-surface hover:bg-black text-white cursor-pointer">Load More</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- wishlists -->
+    <div>
+      <h2 class="text-white pt-15 pb-4 font-semibold text-lg">Wishlists you might like</h2>
+      <div class="grid grid-cols-2 gap-4">
+
+        <article class="card flex flex-col lg:flex-row cursor-pointer">
+          <figure class="aspect-square lg:w-[40%] border-b lg:border-b-0 lg:border-r border-line overflow-hidden">
+            <img class="object-cover w-full h-full" src="Images\Video Remix.png"
+              alt="Super Rez | Davinci Resolve" loading="lazy">
+          </figure>
+          <section class="flex flex-col justify-between lg:w-[60%]">
+            <div class="flex flex-col gap-8 lg:gap-4 p-4">
+              <h3>Super Rez | Davinci Resolve</h3>
+              <p class="opacity-50">Increase the resolution of your video projects with this powerful tool.</p>
+            </div>
+            <div class="flex justify-between p-4 border-t lg:border-t-0">
+              <p><i class="bi bi-star-fill mr-1"></i>4.0/5</p>
+              <p>Price: $10</p>
+            </div>
+          </section>
+        </article>
+
+        <article class="card flex flex-col lg:flex-row cursor-pointer">
+          <figure class="aspect-square lg:w-[40%] border-b lg:border-b-0 lg:border-r border-line overflow-hidden">
+            <img class="object-cover w-full h-full" src="Images\80s Remix.jpg"
+              alt="80s Remix" loading="lazy">
+          </figure>
+          <section class="flex flex-col justify-between lg:w-[60%]">
+            <div class="flex flex-col gap-8 lg:gap-4 p-4">
+              <h3>80s Remix</h3>
+              <p class="opacity-50">Remix your entire music library with this nostalgic tool to give them a new feel and
+                sound.</p>
+            </div>
+            <div class="flex justify-between p-4 border-t lg:border-t-0">
+              <p><i class="bi bi-star-fill mr-1"></i>4.0/5</p>
+              <p>Price: $10</p>
+            </div>
+          </section>
+        </article>
+
+        <article class="card flex flex-col lg:flex-row cursor-pointer">
+          <figure class="aspect-square lg:w-[40%] border-b lg:border-b-0 lg:border-r border-line overflow-hidden">
+            <img class="object-cover w-full h-full" src="Images\SuperCharge.png"
+              alt="SuperCharge" loading="lazy">
+          </figure>
+          <section class="flex flex-col justify-between lg:w-[60%]">
+            <div class="flex flex-col gap-8 lg:gap-4 p-4">
+              <h3>SuperCharge</h3>
+              <p class="opacity-50">This tool gives you greater control over the charging process of your Mac and adds
+                additional functionality to tweak the way you want it to work.</p>
+            </div>
+            <div class="flex justify-between p-4 border-t lg:border-t-0">
+              <p><i class="bi bi-star-fill mr-1"></i>4.0/5</p>
+              <p>Price: $10</p>
+            </div>
+          </section>
+        </article>
+
+        <article class="card flex flex-col lg:flex-row cursor-pointer">
+          <figure class="aspect-square lg:w-[40%] border-b lg:border-b-0 lg:border-r border-line overflow-hidden">
+            <img class="object-cover w-full h-full" src="Images\Bokeh Maker.png"
+              alt="SavingsGen" loading="lazy">
+          </figure>
+          <section class="flex flex-col justify-between lg:w-[60%]">
+            <div class="flex flex-col gap-8 lg:gap-4 p-4">
+              <h3>SavingsGen</h3>
+              <p class="opacity-50">Ever felt like you're lacking time to manage your finances? Well we've got just the
+                thing for you.</p>
+            </div>
+            <div class="flex justify-between p-4 border-t lg:border-t-0">
+              <p><i class="bi bi-star-fill mr-1"></i>4.0/5</p>
+              <p>Price: $10</p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer
+    class="bg-black text-white flex flex-col justify-between lg:flex-row gap-20 md:gap-30 w-full px-8 md:px-20 py-20">
+
+    <!-- newsletter -->
+    <div class="flex max-w-3xl">
+      <div class="flex flex-col gap-6 lg:gap-15">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium">Subscribe to get tips and tactics to grow the way you
+          want.</h2>
+
+        <form class="flex flex-row gap-2">
+          <input type="email" name="email" placeholder="Your email address" aria-label="Email address"
+            class="w-full border border-gray-600 h-12 rounded-sm px-4 focus:outline-none focus:ring-2 focus:ring-brand-pink">
+
+          <!-- submit button -->
+          <div class="relative group">
+            <button type="submit" aria-label="Subscribe"
+              class="flex relative border border-black z-3 items-center justify-center bg-brand-pink rounded-sm h-12 w-17 cursor-pointer transition-transform duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-black"
+                viewBox="0 0 16 16" aria-hidden="true">
+                <path fill-rule="evenodd"
+                  d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+              </svg>
+            </button>
+            <span aria-hidden="true" class="absolute z-2 inset-0 rounded-sm border border-black bg-yellow-300"></span>
+            <span aria-hidden="true"
+              class="absolute z-1 inset-0 rounded-sm border border-black bg-red-500 transition-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
+          </div>
+        </form>
+
+        <div class="flex gap-2">
+          <img class="w-6 h-auto"
+            src="Images\gumroad-icon.png"
+            alt="">
+          <p>Ⓒ Gumroad, Inc.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- links -->
+    <div class="flex gap-15 w-full max-w-3xl flex-col">
+      <div class="flex flex-row">
+        <div class="flex-1 flex flex-col gap-4">
+          <a class="hover:text-brand-pink" href="#">Discover</a>
+          <a class="hover:text-brand-pink" href="#">Blog</a>
+          <a class="hover:text-brand-pink" href="#">Pricing</a>
+          <a class="hover:text-brand-pink" href="#">Features</a>
+          <a class="hover:text-brand-pink" href="#">About</a>
+          <a class="hover:text-brand-pink" href="#">Jobs</a>
+          <a class="hover:text-brand-pink" href="#">Small Bets</a>
+        </div>
+        <div class="flex-1 flex flex-col gap-4">
+          <a class="hover:text-brand-pink" href="#">Help</a>
+          <a class="hover:text-brand-pink" href="#">Board meetings</a>
+          <a class="hover:text-brand-pink" href="#">Terms of Service</a>
+          <a class="hover:text-brand-pink" href="#">Privacy Policy</a>
+        </div>
+      </div>
+
+      <!-- social icons -->
+      <div class="flex justify-between">
+        <a href="#" aria-label="X (Twitter)" class="hover:text-brand-pink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="hover:text-brand-pink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M16 8.049c0-4.446-3.582-8.049-8-8.049C3.583 0 .001 3.603.001 8.049c0 4.017 2.926 7.348 6.75 7.951v-5.625h-2.03V8.049h2.03V6.275c0-2.007 1.194-3.113 3.022-3.113.876 0 1.794.156 1.794.156v1.977h-1.016c-1 0-1.312.621-1.312 1.258v1.51h2.23l-.356 2.326h-1.874V16c3.824-.603 6.75-3.934 6.75-7.951z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" class="hover:text-brand-pink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+          </svg>
+        </a>
+        <a href="#" aria-label="YouTube" class="hover:text-brand-pink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Pinterest" class="hover:text-brand-pink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"
+            aria-hidden="true">
+            <path
+              d="M8 0a8 8 0 0 0-2.915 15.452c-.07-.633-.134-1.606.027-2.297.146-.625.938-3.977.938-3.977s-.239-.479-.239-1.187c0-1.113.645-1.943 1.448-1.943.682 0 1.012.512 1.012 1.127 0 .686-.437 1.712-.663 2.663-.188.796.4 1.446 1.185 1.446 1.422 0 2.515-1.5 2.515-3.664 0-1.915-1.377-3.254-3.342-3.254-2.276 0-3.612 1.707-3.612 3.471 0 .688.265 1.425.595 1.826a.24.24 0 0 1 .056.23c-.061.252-.196.796-.222.907-.035.146-.116.177-.268.107-1-.465-1.624-1.926-1.624-3.1 0-2.523 1.834-4.84 5.286-4.84 2.775 0 4.932 1.977 4.932 4.62 0 2.757-1.739 4.976-4.151 4.976-.811 0-1.573-.421-1.834-.919l-.498 1.902c-.181.695-.669 1.566-.995 2.097A8 8 0 1 0 8 0" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // dark mode
+    (function () {
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const apply = () =>
+        document.documentElement.setAttribute("data-theme", media.matches ? "dark" : "light");
+
+      apply();
+      media.addEventListener("change", apply);
+
+    })();
+
+    // category dropdowns
+    const CLOSE_DELAY_MS = 400;
+
+    const dropdowns = [...document.querySelectorAll("[data-dropdown]")].map((root) => ({
+      root,
+      panel: root.querySelector(".dropdown-panel"),
+      timer: null,
+    }));
+
+    function hideDropdown(dropdown) {
+      clearTimeout(dropdown.timer);
+      dropdown.panel.classList.remove("is-open");
+    }
+
+    function showDropdown(dropdown) {
+      dropdowns.forEach((other) => { if (other !== dropdown) hideDropdown(other); });
+      clearTimeout(dropdown.timer);
+      dropdown.panel.classList.add("is-open");
+    }
+
+    dropdowns.forEach((dropdown) => {
+      dropdown.root.addEventListener("mouseenter", () => showDropdown(dropdown));
+      dropdown.root.addEventListener("mouseleave", () => {
+        dropdown.timer = setTimeout(() => hideDropdown(dropdown), CLOSE_DELAY_MS);
+      });
+    });
+
+    // carousel arrows
+    const scrollable = document.querySelector("#scrollable");
+    const SCROLL_AMOUNT_PX = 400;
+
+    document.querySelector("#leftButton").addEventListener("click", () => {
+      scrollable.scrollBy({ left: -SCROLL_AMOUNT_PX, behavior: "smooth" });
+    });
+    document.querySelector("#rightButton").addEventListener("click", () => {
+      scrollable.scrollBy({ left: SCROLL_AMOUNT_PX, behavior: "smooth" });
+    });
+
+    // sidebar
+    const sidebar = document.querySelector("#sidebar");
+    const sidebarOverlay = document.querySelector("#sidebarOverlay");
+
+    function setSidebarOpen(isOpen) {
+      sidebar.classList.toggle("hidden", !isOpen);
+      sidebarOverlay.classList.toggle("hidden", !isOpen);
+    }
+
+    document.querySelector("#openSidebarButton").addEventListener("click", () => setSidebarOpen(true));
+    sidebarOverlay.addEventListener("click", () => setSidebarOpen(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setSidebarOpen(false); });
+  </script>
+</body>
+
+</html>
