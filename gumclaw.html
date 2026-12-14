@@ -93,7 +93,7 @@
                 class="flex items-center justify-between gap-4 h-full w-full text-white text-lg font-medium pl-4 pr-4 lg:pr-0">
                 <div>
                     <a href="index.html">
-                        <img class="w-64 lg:pl-8 dark:invert" src="https://assets.gumroad.com/images/logo.svg">
+                        <img class="w-64 lg:pl-8 dark:invert" src="Images/logo.svg" alt="Gumroad">
                     </a>
                 </div>
                 <div class="hidden lg:flex flex-row items-center ml-auto gap-1 h-full px-6">
@@ -121,7 +121,7 @@
                 </div>
                 <!----------Ham Button--------->
                 <div class="flex ml-auto lg:hidden" id="hamButton">
-                    <button class="relative w-9 h-9">
+                    <button class="relative w-9 h-9" aria-label="Toggle menu">
                         <div class="absolute right-0 w-9 h-0.5 mb-2.5 rounded bg-black dark:bg-white origin-center"
                             id="buttonRot">
                         </div>
@@ -155,12 +155,12 @@
                 <div class="flex gap-4 flex-col sm:flex-row w-full sm:w-auto px-8 md:px-15">
                     <div class="relative group ">
                         <a href="#"
-                            class="box relative flex items-center justify-center z-2 bg-white text-black px-8 py-4 text-xl font-normal rounded-sm h-15 cursor-pointer w-full h-full translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2">Learn
+                            class="box relative flex items-center justify-center z-2 bg-white text-black px-8 py-4 text-xl font-normal rounded-sm h-15 cursor-pointer w-full h-full transition-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2">Learn
                             more at Antiwork</a>
                         <a href="#"
                             class="box absolute inset-0 bg-yellow-300 border border-black rounded-sm h-15 -z-1"></a>
                         <a href="#"
-                            class="box absolute inset-0 bg-red-500 border border-black rounded-sm h-15 -z-2 translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></a>
+                            class="box absolute inset-0 bg-red-500 border border-black rounded-sm h-15 -z-2 transition-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></a>
                     </div>
                 </div>
             </div>
@@ -177,7 +177,7 @@
                     <div
                         class="bg-white text-black dark:bg-transparent dark:text-white rounded-xl relative text-start p-10 h-60">
                         <img class="absolute w-16 h-16 sm:w-20 sm:h-20 -top-10 left-5 bg-[#FF90E8] p-3 rounded-xl ring-1 shadow-[5px_5px_0_0] shadow-black dark:shadow-white/35"
-                            src="Images\audience.svg">
+                            src="Images/audience.svg">
                         <h1 class="text-2xl font-bold pt-0 md:pt-5 pb-3">Runs Support</h1>
                         <p class="text-md lg:text-lg font-semibold">Gumclaw answers creator tickets, issues refunds,
                             reviews risk, and resolves
@@ -186,7 +186,7 @@
                     <div
                         class="bg-white text-black dark:bg-transparent dark:text-white rounded-xl relative text-start p-10 h-60">
                         <img class="absolute w-16 h-16 sm:w-20 sm:h-20 -top-10 left-5 bg-[#F1F333] p-3 rounded-xl ring-1 shadow-[5px_5px_0_0] shadow-black dark:shadow-white/35"
-                            src="Images\launch.svg">
+                            src="Images/launch.svg">
                         <h1 class="text-2xl font-bold pt-0 md:pt-5 pb-3">Ships code</h1>
                         <p class="text-md lg:text-lg font-semibold">It writes production code, opens pull requests, and
                             fixes bugs directly in
@@ -195,7 +195,7 @@
                     <div
                         class="bg-white text-black dark:bg-transparent dark:text-white rounded-xl relative text-start p-10 h-60">
                         <img class="absolute w-16 h-16 sm:w-20 sm:h-20 -top-10 left-5 bg-[#90A8ED] p-3 rounded-xl ring-1 shadow-[5px_5px_0_0] shadow-black dark:shadow-white/35"
-                            src="Images\flag.svg">
+                            src="Images/flag.svg">
                         <h1 class="text-2xl font-bold pt-0 md:pt-5 pb-3">Handles operations</h1>
                         <p class="text-md lg:text-lg font-semibold">From reconciliation to compliance to monitoring,
                             Gumclaw runs the
@@ -212,20 +212,20 @@
                 <p class="text-2xl">Antiwork builds the tools and the agents behind Gumroad. See how we work.</p>
                 <div class="relative inline-block group mt-10">
                     <a
-                        class="relative z-2 flex justify-center items-center bg-black text-white text-medium text-xl py-4 px-10 rounded-[3px] translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2 cursor-pointer">Learn
+                        class="relative z-2 flex justify-center items-center bg-black text-white text-medium text-xl py-4 px-10 rounded-[3px] transition-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2 cursor-pointer">Learn
                         more at Antiwork</a>
                     <a
-                        class="absolute z-1 inset-0 border border-block bg-yellow-300 py-4 px-10 rounded-[3px]"></a>
+                        class="absolute z-1 inset-0 border border-black bg-yellow-300 py-4 px-10 rounded-[3px]"></a>
                     <a
-                        class="absolute z-0 inset-0 border border-black bg-red-500 py-4 px-10 rounded-[3px] translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></a>
+                        class="absolute z-0 inset-0 border border-black bg-red-500 py-4 px-10 rounded-[3px] transition-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></a>
                 </div>
             </div>
         </div>
         <!-------------------------- Full Image -------------------------->
         <div>
             <img class="w-full object-cover bg-white"
-                src="Images\new-sale-.svg"
-                alt="#">
+                src="Images/new-sale-.svg"
+                alt="">
         </div>
         <!-------------------------- footer ------------------------------>
         <div
@@ -240,24 +240,24 @@
                     <form class="flex flex-row gap-2">
                         <input
                             class="w-full border border-gray-600 h-12 rounded-sm px-4 focus:outline-none focus:ring-2 focus:ring-[#FF90E8]"
-                            type="email" placeholder="Your email address">
+                            type="email" placeholder="Your email address" aria-label="Your email address">
                         <div class="relative group">
-                            <a
-                                class="flex relative border border-black z-3 items-center justify-center bgColor-pink rounded-sm h-12 w-17 cursor-pointer translate-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2"><svg
+                            <button type="submit" aria-label="Subscribe"
+                                class="flex relative border border-black z-3 items-center justify-center bgColor-pink rounded-sm h-12 w-17 cursor-pointer transition-all duration-150 group-hover:-translate-x-2 group-hover:-translate-y-2"><svg
                                     xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                     class="bi bi-arrow-right text-black" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
                                         d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
-                                </svg></a>
-                            <a class="absolute z-2 inset-0 px-7 rounded-sm border border-black bg-yellow-300"></a>
-                            <a
-                                class="absolute z-1 inset-0 px-7 rounded-sm border border-black bg-red-500 translate-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></a>
+                                </svg></button>
+                            <span aria-hidden="true" class="absolute z-2 inset-0 px-7 rounded-sm border border-black bg-yellow-300"></span>
+                            <span aria-hidden="true"
+                                class="absolute z-1 inset-0 px-7 rounded-sm border border-black bg-red-500 transition-transform duration-150 group-hover:translate-x-2 group-hover:translate-y-2"></span>
                         </div>
                     </form>
                     <div class="flex gap-2">
                         <img class="w-6 h-auto"
-                            src="Images\gumroad-icon.png"
-                            alt="#">
+                            src="Images/gumroad-icon.png"
+                            alt="">
                         <h1>Ⓒ Gumroad, Inc.</h1>
                     </div>
                 </div>
@@ -340,4 +340,4 @@
     </script>
 </body>
 
-</html>
+</html>
